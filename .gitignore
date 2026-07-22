@@ -1,0 +1,24 @@
+HELP.md
+target/
+.mvn/
+!**/src/main/**
+!**/src/test/**
+lsp/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+# Liquibase secrets
+liquibase-pro.properties
