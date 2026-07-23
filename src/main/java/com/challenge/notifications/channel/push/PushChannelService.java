@@ -1,15 +1,17 @@
 package com.challenge.notifications.channel.push;
 
 import com.challenge.notifications.api.NotificationResult;
-import com.challenge.notifications.api.NotificationService;
+import com.challenge.notifications.api.ChannelNotificationService;
+import com.challenge.notifications.model.NotificationChannel;
 import com.challenge.notifications.provider.push.PushProvider;
+import com.challenge.notifications.resolver.ProviderResolver;
 
-public class PushNotificationService implements NotificationService<PushRequest> {
+public class PushChannelService implements ChannelNotificationService<PushRequest> {
 
-   private final PushProvider provider;
+   private final ProviderResolver<PushProvider, PushRequest> resolver;
 
-   public PushNotificationService(final PushProvider provider) {
-      this.provider = provider;
+   public PushChannelService(ProviderResolver<PushProvider, PushRequest> resolver) {
+      this.resolver = resolver;
    }
 
    @Override
@@ -17,7 +19,12 @@ public class PushNotificationService implements NotificationService<PushRequest>
 
       validate(request);
 
-      return provider.send(request);
+      return resolver.resolve(request).send(request);
+   }
+
+   @Override
+   public NotificationChannel channel() {
+      return NotificationChannel.PUSH;
    }
 
    private void validate(final PushRequest request) {

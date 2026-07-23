@@ -2,7 +2,9 @@ package com.challenge.notifications.provider.sms;
 
 import com.challenge.notifications.api.NotificationResult;
 import com.challenge.notifications.channel.sms.SmsRequest;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class TwilioSmsProvider implements SmsProvider {
 
    private final String accountSid;
@@ -14,12 +16,15 @@ public class TwilioSmsProvider implements SmsProvider {
    }
 
    @Override
+   public SmsProviderType type() {
+      return SmsProviderType.TWILIO;
+   }
+
+   @Override
    public NotificationResult send(final SmsRequest request) {
 
-      System.out.printf(
-            "[Twilio] Sending SMS to %s%nMessage: %s%n",
-            request.phoneNumber(),
-            request.message());
+      log.info("[Twilio] Sending SMS to {}", request.phoneNumber());
+      log.info("[Twilio] Message: {}", request.message());
 
       return new NotificationResult(
             true,

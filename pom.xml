@@ -89,6 +89,17 @@
         <version>3.5.4</version>
       </plugin>
 
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.6.0</version>
+        <configuration>
+          <mainClass>
+            com.challenge.notifications.example.NotificationExample
+          </mainClass>
+        </configuration>
+      </plugin>
+
     </plugins>
   </build>
 </project>

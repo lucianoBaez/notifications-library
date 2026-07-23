@@ -2,7 +2,9 @@ package com.challenge.notifications.provider.email;
 
 import com.challenge.notifications.api.NotificationResult;
 import com.challenge.notifications.channel.email.EmailRequest;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class SendGridEmailProvider implements EmailProvider {
 
    private final String apiKey;
@@ -12,12 +14,14 @@ public class SendGridEmailProvider implements EmailProvider {
    }
 
    @Override
+   public EmailProviderType type() {
+      return EmailProviderType.SENDGRID;
+   }
+
+   @Override
    public NotificationResult send(final EmailRequest request) {
 
-      System.out.printf(
-            "[SendGrid] Sending email to %s with subject '%s'%n",
-            request.to(),
-            request.subject());
+      log.info("[SendGrid] Sending email to {} with subject '{}'", request.to(), request.subject());
 
       return new NotificationResult(
             true,

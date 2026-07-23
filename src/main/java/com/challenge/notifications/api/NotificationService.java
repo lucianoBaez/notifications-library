@@ -1,7 +1,7 @@
 package com.challenge.notifications.api;
 
-public interface NotificationService<T extends NotificationRequest> {
+public interface NotificationService {
 
-   NotificationResult send(T request);
+   NotificationResult send(NotificationRequest request);
 
 }

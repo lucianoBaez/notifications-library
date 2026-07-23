@@ -1,15 +1,17 @@
 package com.challenge.notifications.channel.email;
 
 import com.challenge.notifications.api.NotificationResult;
-import com.challenge.notifications.api.NotificationService;
+import com.challenge.notifications.api.ChannelNotificationService;
+import com.challenge.notifications.model.NotificationChannel;
 import com.challenge.notifications.provider.email.EmailProvider;
+import com.challenge.notifications.resolver.ProviderResolver;
 
-public class EmailNotificationService implements NotificationService<EmailRequest> {
+public class EmailChannelService implements ChannelNotificationService<EmailRequest> {
 
-   private final EmailProvider provider;
+   private final ProviderResolver<EmailProvider, EmailRequest> resolver;
 
-   public EmailNotificationService(final EmailProvider provider) {
-      this.provider = provider;
+   public EmailChannelService(ProviderResolver<EmailProvider, EmailRequest> resolver) {
+      this.resolver = resolver;
    }
 
    @Override
@@ -17,7 +19,12 @@ public class EmailNotificationService implements NotificationService<EmailReques
 
       validate(request);
 
-      return provider.send(request);
+      return resolver.resolve(request).send(request);
+   }
+
+   @Override
+   public NotificationChannel channel() {
+      return NotificationChannel.EMAIL;
    }
 
    private void validate(final EmailRequest request) {

@@ -1,15 +1,17 @@
 package com.challenge.notifications.channel.sms;
 
 import com.challenge.notifications.api.NotificationResult;
-import com.challenge.notifications.api.NotificationService;
+import com.challenge.notifications.api.ChannelNotificationService;
+import com.challenge.notifications.model.NotificationChannel;
 import com.challenge.notifications.provider.sms.SmsProvider;
+import com.challenge.notifications.resolver.ProviderResolver;
 
-public class SmsNotificationService implements NotificationService<SmsRequest> {
+public class SmsChannelService implements ChannelNotificationService<SmsRequest> {
 
-   private final SmsProvider provider;
+   private final ProviderResolver<SmsProvider, SmsRequest> resolver;
 
-   public SmsNotificationService(final SmsProvider provider) {
-      this.provider = provider;
+   public SmsChannelService(ProviderResolver<SmsProvider, SmsRequest> resolver) {
+      this.resolver = resolver;
    }
 
    @Override
@@ -17,7 +19,12 @@ public class SmsNotificationService implements NotificationService<SmsRequest> {
 
       validate(request);
 
-      return provider.send(request);
+      return resolver.resolve(request).send(request);
+   }
+
+   @Override
+   public NotificationChannel channel() {
+      return NotificationChannel.SMS;
    }
 
    private void validate(final SmsRequest request) {
